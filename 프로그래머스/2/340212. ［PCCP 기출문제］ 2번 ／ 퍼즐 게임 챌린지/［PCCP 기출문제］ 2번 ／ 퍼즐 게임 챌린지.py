@@ -38,13 +38,13 @@ total_times <= limit
 """
 
 def solution(diffs, times, limit):
-    answer = 0
+    answer = 10**5 + 1  # max + 1
     
-    left, right = 1, max(diffs) + 1
+    left, right = 1, max(diffs)
     
     total_times = 10**15 + 1
     
-    while left <= right : 
+    while left < right : 
         mid = (left + right) // 2
         total_times = times[0]
         for i in range(1, len(diffs)) :
@@ -55,6 +55,6 @@ def solution(diffs, times, limit):
         if total_times > limit :
             left = mid + 1
         else :
-            right = mid - 1
-            answer = mid
+            right = mid
+    answer = right
     return answer
